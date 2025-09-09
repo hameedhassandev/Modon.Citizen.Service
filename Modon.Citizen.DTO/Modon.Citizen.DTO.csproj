@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{E3BF41CF-3D7C-410B-A422-4576CE2F846C}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Modon.Citizen.DTO</RootNamespace>
+    <AssemblyName>Modon.Citizen.DTO</AssemblyName>
+    <TargetFrameworkVersion>v4.6.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="DTOs\Annotation\AnnotationFileDto.cs" />
+    <Compile Include="DTOs\Auth\CitizenAuthDto.cs" />
+    <Compile Include="DTOs\Auth\CitizenAuthInternalDto.cs" />
+    <Compile Include="DTOs\Auth\LoginResponseDto.cs" />
+    <Compile Include="DTOs\Citizen\CitizenDto.cs" />
+    <Compile Include="DTOs\Citizen\CitizenIdentityResponseDto.cs" />
+    <Compile Include="DTOs\Citizen\CitizenProfileDto.cs" />
+    <Compile Include="DTOs\Citizen\CreateCitizenDto.cs" />
+    <Compile Include="DTOs\Auth\LoginRequestDto.cs" />
+    <Compile Include="DTOs\Document\BaseDocumentDto.cs" />
+    <Compile Include="DTOs\Document\CitizenDocumentsDto.cs" />
+    <Compile Include="DTOs\Nothing.cs" />
+    <Compile Include="DTOs\PagedResult.cs" />
+    <Compile Include="DTOs\Request\BaseReques.cs" />
+    <Compile Include="DTOs\Request\CitizenRequestDto.cs" />
+    <Compile Include="DTOs\Request\CreateRequestDto.cs" />
+    <Compile Include="DTOs\Request\EditReqeustDto.cs" />
+    <Compile Include="DTOs\Request\NewIdAndPassportRequestDto.cs" />
+    <Compile Include="DTOs\Request\RenewIdRequestDto.cs" />
+    <Compile Include="DTOs\Request\RenewPassportRequestDto.cs" />
+    <Compile Include="DTOs\Request\RequestDetailsDto.cs" />
+    <Compile Include="DTOs\Result.cs" />
+    <Compile Include="Enumerations\Enumerations.cs" />
+    <Compile Include="Enumerations\EnumHelper.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
