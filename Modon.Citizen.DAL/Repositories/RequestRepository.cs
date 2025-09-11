@@ -354,6 +354,10 @@ namespace Modon.Citizen.DAL.Repositories
                 request["ldv_crmstatus"] = new OptionSetValue((int)CrmStatus.InformationCompleted);
                 request["ldv_issubmittedfromportal"] = true;
 
+                //reset status of first approval
+                request["ldv_firstapprovalstatus"] = null;
+                request["ldv_firstapprovalcommentreason"] = null;
+
                 _Service.Update(request);
 
                 CreateLog(requestId,
