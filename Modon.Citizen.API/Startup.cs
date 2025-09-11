@@ -1,12 +1,14 @@
-﻿using Microsoft.Owin;
-using Microsoft.Owin.Security.Jwt;
+﻿using Microsoft.IdentityModel.Tokens;
+using Microsoft.Owin;
 using Microsoft.Owin.Security;
 using Microsoft.Owin.Security.DataHandler.Encoder;
+using Microsoft.Owin.Security.Jwt;
+using Microsoft.Owin.Security.OAuth;
 using Owin;
 using System;
-using System.Text;
-using Microsoft.IdentityModel.Tokens;
 using System.Configuration;
+using System.IdentityModel.Tokens.Jwt;
+using System.Text;
 
 [assembly: OwinStartup(typeof(Modon.Citizen.API.Startup))]
 namespace Modon.Citizen.API
@@ -27,7 +29,7 @@ namespace Modon.Citizen.API
             app.UseJwtBearerAuthentication(new JwtBearerAuthenticationOptions
             {
                 AuthenticationMode = AuthenticationMode.Active,
-                TokenValidationParameters = new TokenValidationParameters()
+                TokenValidationParameters = new TokenValidationParameters
                 {
                     ValidateIssuer = true,
                     ValidateAudience = true,
@@ -35,9 +37,11 @@ namespace Modon.Citizen.API
                     ValidateIssuerSigningKey = true,
                     ValidIssuer = issuer,
                     ValidAudience = audience,
-                    IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(secret))
-                }
+                    IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(secret)),
+                    ClockSkew = TimeSpan.Zero
+                },
             });
         }
+
     }
 }

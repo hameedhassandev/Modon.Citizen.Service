@@ -15,6 +15,7 @@ using System.Web.Http;
 
 namespace Modon.Citizen.API.Controllers
 {
+    [Authorize]
     [RoutePrefix("api/citizens")]
     public class CitizenController : ApiController
     {

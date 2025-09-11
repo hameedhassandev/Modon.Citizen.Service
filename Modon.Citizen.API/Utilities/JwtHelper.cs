@@ -24,10 +24,13 @@ namespace Modon.Citizen.API.Utilities
             var key = Encoding.UTF8.GetBytes(secret);
 
             var claims = new[]
-        {
-            new Claim("id", citizen.CitizenId.ToString()),
-            new Claim("nationalId", citizen.NationalId),
-        };
+            {
+                new Claim(JwtRegisteredClaimNames.Sub, citizen.CitizenId.ToString()), 
+                new Claim(ClaimTypes.NameIdentifier, citizen.CitizenId.ToString()),  
+                new Claim("id", citizen.CitizenId.ToString()),
+                new Claim("nationalId", citizen.NationalId)
+            };
+
 
             var tokenDescriptor = new SecurityTokenDescriptor
             {
